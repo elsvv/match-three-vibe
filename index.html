@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gem Match 3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- Top HUD -->
+        <div id="ui-layer">
+            <header class="top-bar">
+                <div class="profile-summary" id="profile-btn">
+                    <div class="avatar-mini">👤</div>
+                    <span class="username">Player 1</span>
+                </div>
+                <div class="score-display">
+                    <span class="score-label">SCORE</span>
+                    <span id="current-score">0</span>
+                </div>
+                <button class="menu-btn" id="menu-btn">☰</button>
+            </header>
+
+            <!-- Leaderboard Modal -->
+            <div id="leaderboard-modal" class="modal hidden">
+                <div class="modal-content glass-panel">
+                    <div class="modal-header">
+                        <h2>Leaderboard</h2>
+                        <button class="close-btn" data-target="leaderboard-modal">×</button>
+                    </div>
+                    <ul class="leaderboard-list">
+                        <li><span class="rank">1</span> <span class="name">Alice</span> <span class="score">12,450</span></li>
+                        <li><span class="rank">2</span> <span class="name">Bob</span> <span class="score">10,200</span></li>
+                        <li><span class="rank">3</span> <span class="name">Charlie</span> <span class="score">8,940</span></li>
+                        <li><span class="rank">4</span> <span class="name">You</span> <span class="score">0</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Profile Modal -->
+            <div id="profile-modal" class="modal hidden">
+                <div class="modal-content glass-panel">
+                    <div class="modal-header">
+                        <h2>Profile</h2>
+                        <button class="close-btn" data-target="profile-modal">×</button>
+                    </div>
+                    <div class="profile-details">
+                        <div class="avatar-large">👤</div>
+                        <h3>Player 1</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-val">0</span>
+                                <span class="stat-label">Games</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-val">0</span>
+                                <span class="stat-label">High Score</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Menu / Pause Modal -->
+             <div id="menu-modal" class="modal hidden">
+                <div class="modal-content glass-panel">
+                    <div class="modal-header">
+                        <h2>Menu</h2>
+                        <button class="close-btn" data-target="menu-modal">×</button>
+                    </div>
+                    <div class="menu-buttons">
+                        <button class="primary-btn" id="leaderboard-btn">Leaderboard</button>
+                        <button class="secondary-btn" id="restart-btn">Restart Game</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
